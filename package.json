@@ -1,0 +1,23 @@
+{
+  "name": "warudo-mediapipe-electron",
+  "version": "2.0.0",
+  "description": "Modernized Warudo MediaPipe tracker (tasks-vision 1.x, 60fps). Protocol-compatible drop-in replacement.",
+  "main": "main.js",
+  "scripts": {
+    "setup": "node scripts/setup-vendor.mjs",
+    "start": "electron .",
+    "prepackage": "node scripts/setup-vendor.mjs",
+    "package": "electron-packager . warudo-mediapipe-electron --platform=win32 --arch=x64 --out=out --overwrite --no-asar --prune=true --ignore=\"/node_modules\" --ignore=\"/scripts\" --ignore=\"/test\" --ignore=\"(^|/)app/_testassets\" --ignore=\"/out\" --ignore=\"/backup\" --ignore=\"\\.log$\" --ignore=\"\\.md$\"",
+    "mock": "node test/mock-warudo.js"
+  },
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^43.4.0",
+    "ws": "^8.21.3"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.0.1"
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Warudo MediaPipe Tracker</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #111;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        font-family: Consolas, monospace;
+      }
+      .container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      video {
+        display: none;
+      }
+      .output-canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      /* Exposure control overlay — always visible (UI, not camera pixels, so it is
+         unaffected by Show Camera). Toggle collapse with the gear button. */
+      #controls {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.62);
+        color: #eee;
+        font-size: 11px;
+        padding: 4px 6px;
+        box-sizing: border-box;
+        user-select: none;
+      }
+      #controls.collapsed #panel {
+        display: none;
+      }
+      #bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      #gear {
+        cursor: pointer;
+        background: #333;
+        border: 1px solid #555;
+        color: #eee;
+        border-radius: 3px;
+        padding: 0 5px;
+        line-height: 16px;
+      }
+      #panel {
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #exp-slider {
+        flex: 1;
+        min-width: 60px;
+      }
+      label.chk {
+        cursor: pointer;
+      }
+      #hint {
+        opacity: 0.6;
+      }
+      .val {
+        color: #7fd1ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <video id="input-video" autoplay playsinline></video>
+      <canvas id="output-canvas" class="output-canvas" width="640" height="480"></canvas>
+      <div id="controls" class="collapsed">
+        <div id="bar">
+          <span id="gear" title="Show/hide exposure controls">EXP</span>
+          <label class="chk"><input type="checkbox" id="auto-exp" checked /> 노출 자동</label>
+          <span id="status-mini"></span>
+        </div>
+        <div id="panel">
+          <span>어둡게/빠름</span>
+          <input type="range" id="exp-slider" min="50" max="660" step="10" value="150" disabled />
+          <span>밝게/느림</span>
+          <span class="val" id="exp-val">--</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

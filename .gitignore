@@ -1,0 +1,18 @@
+# dependencies & build output
+node_modules/
+out/
+
+# local backup of the ORIGINAL tracker (machine-specific, created by deploy.bat)
+backup/
+
+# regenerated from node_modules by `npm run setup`
+app/vendor/
+
+# test-only assets & artifacts
+app/_testassets/
+test/assets/
+test/*.log
+test/mock-report.json
+
+# misc
+*.log
