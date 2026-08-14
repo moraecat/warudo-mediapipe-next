@@ -1,6 +1,7 @@
 # dependencies & build output
 node_modules/
 out/
+release/
 
 # local backup of the ORIGINAL tracker (machine-specific, created by deploy.bat)
 backup/
